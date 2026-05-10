@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced SCAT Verbal Prep</title>
+<title>SCAT Verbal Prep</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1a1814; 
+    --ink: #1a1814;
     --paper: #f4ede0;
     --paper-2: #ebe2cf;
     --paper-3: #e0d6bd;
@@ -44,21 +44,21 @@
     background-image:
       radial-gradient(ellipse at top left, #fed7aa33, transparent 50%),
       radial-gradient(ellipse at bottom right, #bfdbfe33, transparent 50%);
-    padding: 24px;
+    padding: 14px 16px;
   }
-  .container { max-width: 880px; margin: 0 auto; }
+  .container { max-width: 820px; margin: 0 auto; }
   header {
-    border-bottom: 3px double var(--ink);
-    padding-bottom: 20px;
-    margin-bottom: 24px;
+    border-bottom: 2px double var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 12px;
   }
   .masthead h1 {
-    font-size: clamp(32px, 5vw, 50px);
+    font-size: clamp(22px, 3.5vw, 32px);
     font-weight: 900;
     line-height: 0.95;
     letter-spacing: -0.02em;
@@ -66,43 +66,43 @@
   }
   .masthead .sub {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 9px;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
-    margin-top: 6px;
+    letter-spacing: 0.15em;
+    margin-top: 3px;
     opacity: 0.7;
   }
   .stats {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 10px;
     text-align: right;
-    line-height: 1.6;
+    line-height: 1.5;
   }
   .stats .num {
-    font-size: 22px;
+    font-size: 16px;
     font-weight: 600;
     font-family: 'Fraunces', serif;
   }
   .tabs {
     display: flex;
-    gap: 4px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid var(--ink);
+    gap: 2px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
     flex-wrap: wrap;
   }
   .tab {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 12px 18px;
+    letter-spacing: 0.1em;
+    padding: 7px 12px;
     background: transparent;
     color: var(--ink);
-    border: 2px solid transparent;
+    border: 1.5px solid transparent;
     border-bottom: none;
     cursor: pointer;
     font-weight: 600;
-    margin-bottom: -2px;
+    margin-bottom: -1.5px;
     transition: all 0.15s;
   }
   .tab.active { background: var(--paper-2); border-color: var(--ink); }
@@ -128,7 +128,7 @@
 
   /* Collapsible filter panel */
   .filters-collapsed {
-    margin-bottom: 24px;
+    margin-bottom: 10px;
     background: var(--paper-2);
     border: 1.5px solid var(--ink);
     border-radius: 4px;
@@ -138,7 +138,7 @@
     width: 100%;
     background: transparent;
     border: none;
-    padding: 12px 16px;
+    padding: 7px 12px;
     color: var(--ink);
     cursor: pointer;
     display: flex;
@@ -150,16 +150,16 @@
   .filters-toggle:hover { background: var(--paper-3); }
   .filters-toggle .chev {
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 10px;
+    font-size: 9px;
     opacity: 0.6;
     flex-shrink: 0;
-    margin-left: 12px;
+    margin-left: 8px;
   }
   .filters-collapsed.open .filters-toggle .chev { transform: rotate(180deg); }
   .filters-summary {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     flex: 1;
     min-width: 0;
@@ -348,11 +348,11 @@
   }
   .card {
     background: var(--paper-2);
-    border: 2px solid var(--ink);
-    padding: 32px 32px 28px;
-    box-shadow: 6px 6px 0 var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: 18px 18px 14px;
+    box-shadow: 4px 4px 0 var(--ink);
     position: relative;
-    border-top: 8px solid var(--ink);
+    border-top: 5px solid var(--ink);
   }
   /* Card top border is driven by difficulty level (green / orange / red) */
   .card[data-level-color="1"] { border-top-color: var(--d1); }
@@ -360,17 +360,17 @@
   .card[data-level-color="3"] { border-top-color: var(--d3); }
   .card-tags {
     position: absolute;
-    top: -14px;
-    left: 24px;
+    top: -10px;
+    left: 14px;
     display: flex;
-    gap: 6px;
+    gap: 4px;
   }
   .card-tag {
-    padding: 4px 12px;
+    padding: 2px 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9px;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.12em;
     font-weight: 700;
     color: white;
     background: var(--ink);
@@ -386,65 +386,67 @@
   .card-tag.d3 { background: var(--d3); }
   .qnum {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     opacity: 0.6;
-    margin: 8px 0;
+    margin: 4px 0;
   }
   .prompt {
-    font-size: clamp(22px, 3.2vw, 30px);
+    font-size: clamp(16px, 2.4vw, 20px);
     font-weight: 600;
     line-height: 1.25;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
     font-style: italic;
   }
+  /* Compact box around CAPS keystone words */
   .prompt .word {
     font-style: normal;
     background: var(--paper);
-    padding: 2px 10px;
-    border-radius: 4px;
+    padding: 0 4px;
+    border-radius: 3px;
     font-weight: 800;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--ink);
+    font-size: 0.95em;
   }
   .prompt .blank {
     font-style: normal;
     display: inline-block;
-    min-width: 80px;
-    border-bottom: 3px solid var(--ink);
+    min-width: 50px;
+    border-bottom: 2px solid var(--ink);
     text-align: center;
   }
   .choices {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 6px;
+    margin-bottom: 8px;
   }
   @media (max-width: 540px) { .choices { grid-template-columns: 1fr; } }
   .choice {
     text-align: left;
     background: var(--paper);
     border: 1.5px solid var(--ink);
-    padding: 14px 16px;
+    padding: 9px 12px;
     font-family: 'Fraunces', serif;
-    font-size: 17px;
+    font-size: 14px;
     cursor: pointer;
     transition: all 0.12s ease;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
   }
   .choice:hover:not(:disabled) {
     background: var(--ink);
     color: var(--paper);
-    transform: translate(-2px, -2px);
-    box-shadow: 3px 3px 0 var(--ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--ink);
   }
   .choice:disabled { cursor: default; }
   .choice .letter {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 9px;
     background: var(--ink);
     color: var(--paper);
-    width: 22px; height: 22px;
+    width: 18px; height: 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -466,19 +468,19 @@
   .choice.wrong .letter { background: var(--red); }
   .actions {
     display: flex;
-    gap: 10px;
+    gap: 6px;
     flex-wrap: wrap;
-    margin-top: 18px;
-    padding-top: 18px;
+    margin-top: 10px;
+    padding-top: 10px;
     border-top: 1px dashed var(--rule);
     align-items: center;
   }
   .btn {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 10px 16px;
+    letter-spacing: 0.1em;
+    padding: 7px 11px;
     border: 1.5px solid var(--ink);
     background: var(--ink);
     color: var(--paper);
@@ -486,52 +488,52 @@
     transition: all 0.15s ease;
     font-weight: 600;
   }
-  .btn:hover { background: var(--t-analogy); border-color: var(--t-analogy); }
+  .btn:hover { background: var(--d2); border-color: var(--d2); }
   .btn.ghost { background: transparent; color: var(--ink); }
   .btn.ghost:hover { background: var(--ink); color: var(--paper); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn.danger { background: var(--red); border-color: var(--red); }
   .btn.danger:hover { background: #7f1d1d; border-color: #7f1d1d; }
   .hint-box {
-    margin-top: 16px;
-    padding: 16px 18px;
+    margin-top: 10px;
+    padding: 9px 12px;
     background: var(--blue-soft);
-    border-left: 4px solid var(--blue);
-    font-size: 16px;
-    line-height: 1.5;
+    border-left: 3px solid var(--blue);
+    font-size: 13px;
+    line-height: 1.4;
     display: none;
     animation: slideIn 0.25s ease;
   }
   .hint-box.show { display: block; }
   .hint-box .hint-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9px;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.12em;
     color: var(--blue);
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     display: block;
   }
-  .hint-box .hint-content + .hint-content { margin-top: 10px; }
+  .hint-box .hint-content + .hint-content { margin-top: 6px; }
   .explain-box {
-    margin-top: 14px;
-    padding: 16px 18px;
+    margin-top: 8px;
+    padding: 9px 12px;
     background: var(--paper);
     border: 1px solid var(--ink);
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.45;
     display: none;
     animation: slideIn 0.25s ease;
   }
   .explain-box.show { display: block; }
   .explain-box .label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9px;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.12em;
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     display: block;
     opacity: 0.6;
   }
@@ -539,18 +541,18 @@
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .session-end { text-align: center; padding: 60px 20px; }
-  .session-end h2 { font-size: 64px; font-weight: 900; margin-bottom: 8px; }
-  .session-end .score { font-size: 22px; margin-bottom: 28px; font-style: italic; }
-  .session-end .end-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .session-end { text-align: center; padding: 30px 16px; }
+  .session-end h2 { font-size: 44px; font-weight: 900; margin-bottom: 6px; }
+  .session-end .score { font-size: 16px; margin-bottom: 16px; font-style: italic; }
+  .session-end .end-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .empty-state {
     text-align: center;
-    padding: 60px 20px;
+    padding: 30px 16px;
     background: var(--paper-2);
-    border: 2px dashed var(--ink);
+    border: 1.5px dashed var(--ink);
   }
-  .empty-state h3 { font-size: 28px; margin-bottom: 8px; }
-  .empty-state p { opacity: 0.7; font-style: italic; margin-bottom: 16px; }
+  .empty-state h3 { font-size: 18px; margin-bottom: 6px; }
+  .empty-state p { opacity: 0.7; font-style: italic; margin-bottom: 12px; font-size: 13px; }
   .history-item {
     background: var(--paper-2);
     border: 1.5px solid var(--ink);
@@ -656,19 +658,19 @@
   }
   .footer-note {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9px;
     text-align: center;
     opacity: 0.5;
-    margin-top: 32px;
+    margin-top: 14px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .breadcrumb {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -682,10 +684,10 @@
   }
   .breadcrumb:hover { opacity: 1; }
   .progress-track {
-    height: 6px;
+    height: 4px;
     background: var(--paper-3);
     border: 1px solid var(--ink);
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     overflow: hidden;
   }
   .progress-fill {
@@ -695,7 +697,7 @@
   }
   /* Collapsible question navigator */
   .nav-collapsed {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     background: var(--paper-2);
     border: 1.5px solid var(--ink);
     border-radius: 4px;
@@ -705,11 +707,11 @@
     width: 100%;
     background: transparent;
     border: none;
-    padding: 10px 14px;
+    padding: 6px 12px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: var(--ink);
     cursor: pointer;
     display: flex;
@@ -721,23 +723,23 @@
   .nav-toggle:hover { background: var(--paper-3); }
   .nav-toggle .chev {
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 10px;
+    font-size: 9px;
     opacity: 0.6;
   }
   .nav-collapsed.open .nav-toggle .chev { transform: rotate(180deg); }
   .nav-toggle .summary-text {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     flex-wrap: wrap;
   }
   .nav-toggle .summary-text .dot-count {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
   .nav-toggle .mini-dot {
-    width: 8px; height: 8px;
+    width: 7px; height: 7px;
     display: inline-block;
     border-radius: 50%;
   }
@@ -755,27 +757,27 @@
       opacity 0.25s ease,
       border-top-color 0.3s ease,
       padding 0.3s ease;
-    padding: 0 14px;
+    padding: 0 12px;
   }
   .nav-collapsed.open .nav-body {
     max-height: 600px;
     opacity: 1;
     border-top-color: var(--rule);
-    padding: 4px 14px 14px;
+    padding: 3px 12px 10px;
   }
   .marker-row {
     display: flex;
-    gap: 4px;
+    gap: 3px;
     flex-wrap: wrap;
-    margin-top: 10px;
+    margin-top: 6px;
   }
   .marker {
-    width: 26px; height: 26px;
+    width: 22px; height: 22px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
     border: 1.5px solid var(--ink);
     background: var(--paper);
@@ -785,7 +787,7 @@
   }
   .marker.correct { background: var(--green-soft); color: var(--green); }
   .marker.wrong { background: var(--red-soft); color: var(--red); }
-  .marker.current { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .marker.current { outline: 2px solid var(--ink); outline-offset: 1px; }
   .marker:hover { transform: translate(-1px, -1px); }
 
   /* Clickable vocab word with tooltip */
@@ -803,10 +805,10 @@
     border-bottom-style: solid;
   }
   /* When a vocab-word is nested inside a CAPS .word box, suppress its dotted underline
-     (the box already shows it's a keystone word) and use a softer hover. */
+     and inherit the compact box styling. */
   .word .vocab-word {
     border-bottom: none;
-    padding: 0 2px;
+    padding: 0 1px;
     border-radius: 2px;
   }
   .word .vocab-word:hover {
@@ -814,11 +816,12 @@
   }
   .word .vocab-word::after {
     content: "ⓘ";
-    font-size: 10px;
-    margin-left: 3px;
+    font-size: 8px;
+    margin-left: 2px;
     color: var(--blue);
-    opacity: 0.7;
+    opacity: 0.6;
     font-weight: 400;
+    vertical-align: super;
   }
   .vocab-tooltip {
     position: absolute;
@@ -862,6 +865,34 @@
     padding: 2px 6px;
   }
   .vocab-tooltip .vt-close:hover { opacity: 1; }
+  .vocab-tooltip .vt-saved {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(244, 237, 224, 0.3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--blue-soft);
+    font-weight: 700;
+    animation: savedFlash 0.6s ease;
+  }
+  /* Tag in Review tab indicating a question was saved purely by lookup */
+  .lookup-tag {
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: white;
+    background: var(--blue);
+  }
+  @keyframes savedFlash {
+    0% { opacity: 0; transform: translateX(-4px); }
+    50% { opacity: 1; }
+    100% { opacity: 1; transform: translateX(0); }
+  }
   .stat-row {
     display:flex;
     justify-content:space-between;
@@ -2280,7 +2311,7 @@ function renderReview() {
   if (wrongIds.length === 0) {
     return `<div class="empty-state">
       <h3>Nothing to review yet</h3>
-      <p>Questions you miss will show up here so you can drill them.</p>
+      <p>Questions you miss — or look up vocabulary in — will show up here so you can drill them.</p>
       <button class="btn" data-action="goto-practice">Start a test</button></div>`;
   }
   const items = wrongIds.map(id => {
@@ -2288,14 +2319,32 @@ function renderReview() {
     const w = WRONG[id];
     const tm = TYPE_META[q.type];
     const dm = DIFF_META[q.difficulty];
+    const lookups = (w.lookedUpWords || []);
+    const wasMissed = (w.wrongCount || 0) > 0;
+    // Build a status line that adapts to whether the question was missed, looked-up, or both
+    let statusBits = [];
+    if (wasMissed) {
+      statusBits.push('Missed ' + w.wrongCount + '×');
+    }
+    if (lookups.length > 0) {
+      statusBits.push('Looked up: ' + lookups.join(', '));
+    }
+    const lastTs = Math.max(w.lastWrongAt || 0, w.lastLookupAt || 0);
+    if (lastTs) statusBits.push('last ' + formatDate(lastTs));
+    const statusLine = statusBits.join(' · ');
+    // A small flag tag if this entry is here only because of a lookup (not a miss)
+    const lookupOnlyTag = (!wasMissed && lookups.length > 0)
+      ? '<span class="lookup-tag">⚑ Saved by lookup</span>'
+      : '';
     return `<div class="review-q">
-      <div style="display:flex; gap:6px; margin-bottom: 10px; align-items:center; justify-content: space-between; flex-wrap:wrap;">
-        <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; margin-bottom: 8px; align-items:center; justify-content: space-between; flex-wrap:wrap;">
+        <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
           <span class="card-tag ${tm.cls}" style="position:static;">${tm.label}</span>
           <span class="card-tag ${dm.cls}" style="position:static;">${dm.name}</span>
+          ${lookupOnlyTag}
         </div>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.6;">
-          Missed ${w.wrongCount}× · last ${formatDate(w.lastWrongAt)}
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.6;">
+          ${statusLine}
         </span>
       </div>
       <div class="review-prompt">${formatPrompt(q.prompt)}</div>
@@ -2436,6 +2485,31 @@ function startNewTest() {
   buildPool();
   setTab("practice");
 }
+
+// When a vocab word is looked up during an unanswered question,
+// flag the question for review so it surfaces in the Review tab.
+function markCurrentQuestionForReview(lookedUpWord) {
+  // Only meaningful in practice mode, on a current question that hasn't been answered yet
+  if (state.tab !== "practice") return;
+  if (!state.pool || state.pool.length === 0) return;
+  if (state.index < 0 || state.index >= state.pool.length) return;
+  if (state.responses[state.index]) return; // already answered
+  const q = state.pool[state.index];
+  if (!q || !q.id) return;
+  const existing = WRONG[q.id] || { wrongCount: 0, lookedUpWords: [] };
+  const lookups = new Set(existing.lookedUpWords || []);
+  lookups.add(lookedUpWord);
+  WRONG[q.id] = {
+    wrongCount: existing.wrongCount, // don't bump wrongCount — only triggered manually by user looking up
+    lastWrongAt: existing.lastWrongAt || Date.now(),
+    lastUserChoice: existing.lastUserChoice || "(looked up word)",
+    lookedUpWords: Array.from(lookups),
+    lastLookupAt: Date.now()
+  };
+  saveJSON(KEYS.WRONG, WRONG);
+  // Refresh the badge count on the Review tab
+  refreshBadges();
+}
 function startWrongOnlyTest() {
   const wrongIds = Object.keys(WRONG).filter(id => QUESTION_BY_ID[id]);
   if (wrongIds.length === 0) return;
@@ -2492,9 +2566,22 @@ function attachVocabClick(span) {
     document.querySelectorAll(".vocab-tooltip").forEach(t => t.remove());
     document.querySelectorAll(".vocab-word.active").forEach(w => w.classList.remove("active"));
     if (state.openTooltipId === span) { state.openTooltipId = null; return; }
+
+    // If we're in the middle of an unanswered practice question, save it for review.
+    // Looking up a word means the user didn't fully know it.
+    const wasMarked = state.tab === "practice"
+      && state.pool.length > 0
+      && state.index >= 0
+      && state.index < state.pool.length
+      && !state.responses[state.index];
+    if (wasMarked) markCurrentQuestionForReview(word);
+
     const tip = document.createElement("div");
     tip.className = "vocab-tooltip";
-    tip.innerHTML = '<button class="vt-close" type="button">×</button><div class="vt-word">' + word + '</div><div class="vt-def">' + def + '</div>';
+    const savedNote = wasMarked
+      ? '<div class="vt-saved">⚑ Saved for review</div>'
+      : '';
+    tip.innerHTML = '<button class="vt-close" type="button">×</button><div class="vt-word">' + word + '</div><div class="vt-def">' + def + '</div>' + savedNote;
     document.body.appendChild(tip);
     const rect = span.getBoundingClientRect();
     const tipRect = tip.getBoundingClientRect();
