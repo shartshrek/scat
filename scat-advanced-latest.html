@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced SCAT Verbal Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --paper: #f4ede0;
+    --paper-2: #ebe2cf;
+    --paper-3: #e0d6bd;
+    --green: #166534;
+    --green-soft: #bbf7d0;
+    --red: #991b1b;
+    --red-soft: #fecaca;
+    --blue: #1e40af;
+    --blue-soft: #bfdbfe;
+    --rule: #1a181433;
+    --t-analogy: #7c2d12;
+    --t-analogy-soft: #fed7aa;
+    --t-synonym: #1e40af;
+    --t-synonym-soft: #bfdbfe;
+    --t-antonym: #6b21a8;
+    --t-antonym-soft: #e9d5ff;
+    --t-vocab: #14532d;
+    --t-vocab-soft: #bbf7d0;
+    --d1: #047857;
+    --d2: #b45309;
+    --d3: #991b1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at top left, #fed7aa33, transparent 50%),
+      radial-gradient(ellipse at bottom right, #bfdbfe33, transparent 50%);
+    padding: 24px;
+  }
+  .container { max-width: 880px; margin: 0 auto; }
+  header {
+    border-bottom: 3px double var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .masthead h1 {
+    font-size: clamp(32px, 5vw, 50px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144;
+  }
+  .masthead .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-top: 6px;
+    opacity: 0.7;
+  }
+  .stats {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .stats .num {
+    font-size: 22px;
+    font-weight: 600;
+    font-family: 'Fraunces', serif;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+    flex-wrap: wrap;
+  }
+  .tab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 12px 18px;
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid transparent;
+    border-bottom: none;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+  }
+  .tab.active { background: var(--paper-2); border-color: var(--ink); }
+  .tab:hover:not(.active) { background: var(--paper-3); }
+  .tab .badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 10px;
+    margin-left: 4px;
+    min-width: 18px;
+    text-align: center;
+  }
+  .controls-wrap {
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    background: var(--paper-2);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+  }
+  .control-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .control-row:last-child { margin-bottom: 0; }
+  .control-row .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
+    margin-right: 4px;
+    min-width: 60px;
+  }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 7px 13px;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-radius: 999px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill:hover { background: var(--ink); color: var(--paper); }
+  .pill.active { background: var(--ink); color: var(--paper); }
+  .pill .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+  .pill[data-type="analogy"] .dot { background: var(--t-analogy); }
+  .pill[data-type="synonym"] .dot { background: var(--t-synonym); }
+  .pill[data-type="antonym"] .dot { background: var(--t-antonym); }
+  .pill[data-type="vocab"] .dot { background: var(--t-vocab); }
+  .pill[data-type="analogy"].active { background: var(--t-analogy); border-color: var(--t-analogy); color: white; }
+  .pill[data-type="synonym"].active { background: var(--t-synonym); border-color: var(--t-synonym); color: white; }
+  .pill[data-type="antonym"].active { background: var(--t-antonym); border-color: var(--t-antonym); color: white; }
+  .pill[data-type="vocab"].active { background: var(--t-vocab); border-color: var(--t-vocab); color: white; }
+  .pill[data-type].active .dot { background: white; }
+  .pill[data-diff="1"] .dot { background: var(--d1); }
+  .pill[data-diff="2"] .dot { background: var(--d2); }
+  .pill[data-diff="3"] .dot { background: var(--d3); }
+  .pill[data-diff="1"].active { background: var(--d1); border-color: var(--d1); color: white; }
+  .pill[data-diff="2"].active { background: var(--d2); border-color: var(--d2); color: white; }
+  .pill[data-diff="3"].active { background: var(--d3); border-color: var(--d3); color: white; }
+  .pill[data-diff].active .dot { background: white; }
+  .filter-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+  .card {
+    background: var(--paper-2);
+    border: 2px solid var(--ink);
+    padding: 32px 32px 28px;
+    box-shadow: 6px 6px 0 var(--ink);
+    position: relative;
+    border-top: 8px solid var(--ink);
+  }
+  .card[data-type-color="analogy"] { border-top-color: var(--t-analogy); }
+  .card[data-type-color="synonym"] { border-top-color: var(--t-synonym); }
+  .card[data-type-color="antonym"] { border-top-color: var(--t-antonym); }
+  .card[data-type-color="vocab"] { border-top-color: var(--t-vocab); }
+  .card-tags {
+    position: absolute;
+    top: -14px;
+    left: 24px;
+    display: flex;
+    gap: 6px;
+  }
+  .card-tag {
+    padding: 4px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: white;
+    background: var(--ink);
+  }
+  .card-tag.t-analogy { background: var(--t-analogy); }
+  .card-tag.t-synonym { background: var(--t-synonym); }
+  .card-tag.t-antonym { background: var(--t-antonym); }
+  .card-tag.t-vocab { background: var(--t-vocab); }
+  .card-tag.d1 { background: var(--d1); }
+  .card-tag.d2 { background: var(--d2); }
+  .card-tag.d3 { background: var(--d3); }
+  .qnum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    opacity: 0.6;
+    margin: 8px 0;
+  }
+  .prompt {
+    font-size: clamp(22px, 3.2vw, 30px);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .prompt .word {
+    font-style: normal;
+    background: var(--paper);
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-weight: 800;
+    border: 2px solid var(--ink);
+  }
+  .prompt .blank {
+    font-style: normal;
+    display: inline-block;
+    min-width: 80px;
+    border-bottom: 3px solid var(--ink);
+    text-align: center;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 540px) { .choices { grid-template-columns: 1fr; } }
+  .choice {
+    text-align: left;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 14px 16px;
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .choice:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .choice:disabled { cursor: default; }
+  .choice .letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--ink);
+    color: var(--paper);
+    width: 22px; height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .choice.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .choice.correct .letter { background: var(--green); }
+  .choice.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .choice.wrong .letter { background: var(--red); }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--rule);
+    align-items: center;
+  }
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 10px 16px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 600;
+  }
+  .btn:hover { background: var(--t-analogy); border-color: var(--t-analogy); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.danger { background: var(--red); border-color: var(--red); }
+  .btn.danger:hover { background: #7f1d1d; border-color: #7f1d1d; }
+  .hint-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 16px;
+    line-height: 1.5;
+    display: none;
+    animation: slideIn 0.25s ease;
+  }
+  .hint-box.show { display: block; }
+  .hint-box .hint-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .hint-box .hint-content + .hint-content { margin-top: 10px; }
+  .explain-box {
+    margin-top: 14px;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    font-size: 16px;
+    line-height: 1.55;
+    display: none;
+    animation: slideIn 0.25s ease;
+  }
+  .explain-box.show { display: block; }
+  .explain-box .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    opacity: 0.6;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .session-end { text-align: center; padding: 60px 20px; }
+  .session-end h2 { font-size: 64px; font-weight: 900; margin-bottom: 8px; }
+  .session-end .score { font-size: 22px; margin-bottom: 28px; font-style: italic; }
+  .session-end .end-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--paper-2);
+    border: 2px dashed var(--ink);
+  }
+  .empty-state h3 { font-size: 28px; margin-bottom: 8px; }
+  .empty-state p { opacity: 0.7; font-style: italic; margin-bottom: 16px; }
+  .history-item {
+    background: var(--paper-2);
+    border: 1.5px solid var(--ink);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    transition: all 0.15s;
+  }
+  .history-item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .history-meta { flex: 1; min-width: 200px; }
+  .history-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .history-summary { font-size: 18px; font-weight: 600; }
+  .history-tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .mini-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    background: var(--paper-3);
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .mini-tag.t-analogy { background: var(--t-analogy-soft); color: var(--t-analogy); }
+  .mini-tag.t-synonym { background: var(--t-synonym-soft); color: var(--t-synonym); }
+  .mini-tag.t-antonym { background: var(--t-antonym-soft); color: var(--t-antonym); }
+  .mini-tag.t-vocab { background: var(--t-vocab-soft); color: var(--t-vocab); }
+  .history-score {
+    font-size: 32px;
+    font-weight: 900;
+    font-family: 'Fraunces', serif;
+    line-height: 1;
+  }
+  .history-score .pct { font-size: 14px; opacity: 0.5; font-weight: 600; }
+  .history-score.good { color: var(--green); }
+  .history-score.ok { color: var(--d2); }
+  .history-score.bad { color: var(--red); }
+  .history-actions { display: flex; gap: 6px; }
+  .review-q {
+    background: var(--paper-2);
+    border: 1.5px solid var(--ink);
+    border-left: 6px solid var(--red);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .review-prompt {
+    font-size: 19px;
+    font-weight: 600;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .review-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    align-items: flex-start;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .review-row .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    min-width: 70px;
+    padding-top: 2px;
+  }
+  .review-row.your .lbl { color: var(--red); }
+  .review-row.right .lbl { color: var(--green); }
+  .review-row.your .val {
+    color: var(--red);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+  .review-row.right .val { color: var(--green); font-weight: 600; }
+  .review-explain {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border-left: 3px solid var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .footer-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-align: center;
+    opacity: 0.5;
+    margin-top: 32px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .breadcrumb {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.7;
+    transition: opacity 0.15s;
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 0;
+  }
+  .breadcrumb:hover { opacity: 1; }
+  .progress-track {
+    height: 6px;
+    background: var(--paper-3);
+    border: 1px solid var(--ink);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.3s ease;
+  }
+  .marker-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .marker {
+    width: 26px; height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.12s;
+  }
+  .marker.correct { background: var(--green-soft); color: var(--green); }
+  .marker.wrong { background: var(--red-soft); color: var(--red); }
+  .marker.current { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .marker:hover { transform: translate(-1px, -1px); }
+  .stat-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .stat-row .label-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+  }
+  .stat-row .summary { font-size: 22px; font-weight: 700; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="masthead">
+      <h1>Advanced SCAT Verbal</h1>
+      <div class="sub">Above-grade vocab · Analogies · Synonyms · Antonyms</div>
+    </div>
+    <div class="stats" id="topStats">
+      <div>Q <span class="num" id="qIndex">0</span>/<span id="qTotal">0</span></div>
+      <div>Score <span class="num" id="score">0</span></div>
+    </div>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-tab="practice">Practice</button>
+    <button class="tab" data-tab="history">History <span class="badge" id="histBadge" style="display:none">0</span></button>
+    <button class="tab" data-tab="review">Review <span class="badge" id="reviewBadge" style="display:none">0</span></button>
+  </nav>
+  <div id="view"></div>
+  <div class="footer-note">Saved locally in this browser · Advanced SCAT prep</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // ===== ANALOGIES =====
+  { id:"a-1-1", type:"analogy", difficulty:1, prompt:"FLOCK is to SHEEP as PRIDE is to ___",
+    choices:["wolves","lions","hyenas","tigers"], answer:1,
+    hints:["Each is a collective noun. A flock is a group of sheep.","What's the famous group of big cats with manes that hunt together?"],
+    explain:"A flock is a group of sheep; a pride is a group of lions. Both are species-specific collective nouns." },
+  { id:"a-1-2", type:"analogy", difficulty:1, prompt:"OPTIMIST is to HOPE as PESSIMIST is to ___",
+    choices:["doubt","joy","truth","faith"], answer:0,
+    hints:["An optimist sees the bright side. What does a pessimist see?","Pessimists assume the worst will happen — they have what feeling?"],
+    explain:"An optimist's defining quality is hope; a pessimist's is doubt about positive outcomes." },
+  { id:"a-1-3", type:"analogy", difficulty:1, prompt:"BOTANY is to PLANTS as GEOLOGY is to ___",
+    choices:["weather","stars","rocks","oceans"], answer:2,
+    hints:["Both are sciences. What does each study?","'Geo-' means earth — what part does geology focus on?"],
+    explain:"Botany is the study of plants; geology is the study of rocks and the solid earth." },
+  { id:"a-1-4", type:"analogy", difficulty:1, prompt:"NOVELIST is to PROSE as POET is to ___",
+    choices:["story","verse","rhyme","page"], answer:1,
+    hints:["Each writer produces a specific form of writing.","Novelists write prose. Poets write in lines and stanzas — that's called?"],
+    explain:"A novelist writes prose; a poet writes verse." },
+  { id:"a-1-5", type:"analogy", difficulty:1, prompt:"FAMINE is to FOOD as DROUGHT is to ___",
+    choices:["sun","heat","water","sand"], answer:2,
+    hints:["A famine is a severe shortage of food. A drought is a severe shortage of what?","Think of a dry desert — what's missing?"],
+    explain:"A famine is an extreme shortage of food; a drought is an extreme shortage of water." },
+  { id:"a-2-1", type:"analogy", difficulty:2, prompt:"DROUGHT is to DELUGE as FAMINE is to ___",
+    choices:["scarcity","feast","hunger","crop"], answer:1,
+    hints:["A deluge is a flood — too much water. So drought and deluge are opposites.","If a famine is too little food, what's too much food?"],
+    explain:"Drought (too little water) and deluge (too much) are opposites; famine and feast form the same pair." },
+  { id:"a-2-2", type:"analogy", difficulty:2, prompt:"GUITAR is to STRUM as DRUM is to ___",
+    choices:["beat","loud","stick","rhythm"], answer:0,
+    hints:["Strum names the specific action used to play a guitar.","Guitar → strum. Drum → ___? Verb meaning 'to hit rhythmically'."],
+    explain:"You strum a guitar; you beat a drum. Each is the characteristic playing-verb of the instrument." },
+  { id:"a-2-3", type:"analogy", difficulty:2, prompt:"LOQUACIOUS is to TACITURN as GREGARIOUS is to ___",
+    choices:["talkative","reclusive","cheerful","clever"], answer:1,
+    hints:["Loquacious means very talkative; taciturn means barely speaking. Opposites.","Gregarious means loving company. The opposite is preferring to be alone."],
+    explain:"Loquacious <-> taciturn. Gregarious <-> reclusive. Both pairs flip on social engagement." },
+  { id:"a-2-4", type:"analogy", difficulty:2, prompt:"TROUT is to SCHOOL as GOOSE is to ___",
+    choices:["flock","gaggle","herd","swarm"], answer:1,
+    hints:["A group of trout is a school. Geese have their own special name.","It starts with 'g' and rhymes with 'haggle'."],
+    explain:"A group of trout is a school; a group of geese is a gaggle." },
+  { id:"a-2-5", type:"analogy", difficulty:2, prompt:"CATALYST is to REACTION as INSTIGATOR is to ___",
+    choices:["solution","conflict","silence","repair"], answer:1,
+    hints:["A catalyst triggers a chemical reaction. What does an instigator trigger?","An instigator stirs up trouble — and trouble is also called?"],
+    explain:"A catalyst initiates a reaction; an instigator initiates conflict." },
+  { id:"a-2-6", type:"analogy", difficulty:2, prompt:"FROND is to FERN as ANTLER is to ___",
+    choices:["forest","deer","horn","hunt"], answer:1,
+    hints:["A frond is a part of a plant. An antler is a part of which animal?","Think of a buck. What grows from its head?"],
+    explain:"A frond is a defining part of a fern; an antler is a defining part of a deer." },
+  { id:"a-3-1", type:"analogy", difficulty:3, prompt:"PARSIMONIOUS is to MISER as INTREPID is to ___",
+    choices:["coward","explorer","sage","tyrant"], answer:1,
+    hints:["Parsimonious is the defining trait of a miser. Intrepid is the defining trait of who?","Intrepid means utterly fearless and bold."],
+    explain:"Parsimonious means extremely stingy — a miser's defining trait. Intrepid means fearlessly bold — an explorer's defining trait." },
+  { id:"a-3-2", type:"analogy", difficulty:3, prompt:"EPHEMERAL is to MAYFLY as PERENNIAL is to ___",
+    choices:["sunflower","daisy","oak","tulip"], answer:2,
+    hints:["Ephemeral means lasting only briefly. Perennial means lasting many years.","Which lives for many decades or centuries?"],
+    explain:"A mayfly's life is ephemeral (hours to days); an oak is perennial (decades or centuries)." },
+  { id:"a-3-3", type:"analogy", difficulty:3, prompt:"ICONOCLAST is to TRADITION as HERETIC is to ___",
+    choices:["ritual","government","orthodoxy","ceremony"], answer:2,
+    hints:["An iconoclast attacks established traditions. A heretic attacks established what?","Heretics challenge official accepted religious beliefs."],
+    explain:"An iconoclast challenges tradition; a heretic challenges orthodoxy." },
+  { id:"a-3-4", type:"analogy", difficulty:3, prompt:"OBFUSCATE is to CLARIFY as EXACERBATE is to ___",
+    choices:["worsen","ameliorate","ignite","conceal"], answer:1,
+    hints:["Obfuscate is the opposite of clarify. So you need the opposite of exacerbate.","Exacerbate means to make worse. The opposite means to make better."],
+    explain:"Obfuscate <-> clarify. Exacerbate (make worse) <-> ameliorate (make better)." },
+  { id:"a-3-5", type:"analogy", difficulty:3, prompt:"MENDACIOUS is to TRUTH as VENAL is to ___",
+    choices:["money","integrity","secrecy","power"], answer:1,
+    hints:["Mendacious means lying — characterized by ignoring truth. Venal must be characterized by ignoring what?","Venal means corruptible by bribery. Such a person has no ___."],
+    explain:"A mendacious person disregards truth; a venal person disregards integrity (and accepts bribes)." },
+  { id:"a-3-6", type:"analogy", difficulty:3, prompt:"PHILANTHROPIST is to ALTRUISM as SYBARITE is to ___",
+    choices:["frugality","luxury","scholarship","piety"], answer:1,
+    hints:["A philanthropist is defined by altruism. What is a sybarite defined by?","A sybarite lives for pleasure, indulgence, and lavish living."],
+    explain:"A philanthropist embodies altruism; a sybarite embodies luxury and self-indulgence." },
+
+  // ===== SYNONYMS =====
+  { id:"s-1-1", type:"synonym", difficulty:1, prompt:"Choose the word most similar in meaning to: TRANQUIL",
+    choices:["chaotic","peaceful","dangerous","crowded"], answer:1,
+    hints:["Imagine a quiet lake at sunrise.","It's the feeling of perfect calm."],
+    explain:"Tranquil means calm and peaceful." },
+  { id:"s-1-2", type:"synonym", difficulty:1, prompt:"Choose the word most similar in meaning to: FORTIFY",
+    choices:["weaken","strengthen","destroy","decorate"], answer:1,
+    hints:["A fort is a strong building.","Soldiers fortify a position before a battle."],
+    explain:"To fortify is to strengthen — to reinforce against attack or weakness." },
+  { id:"s-1-3", type:"synonym", difficulty:1, prompt:"Choose the word most similar in meaning to: SCARCE",
+    choices:["abundant","rare","heavy","old"], answer:1,
+    hints:["The opposite of plentiful.","Water in a desert is this."],
+    explain:"Scarce means existing in very small quantities — rare or in short supply." },
+  { id:"s-1-4", type:"synonym", difficulty:1, prompt:"Choose the word most similar in meaning to: NOTORIOUS",
+    choices:["famous for bad reasons","beloved","unknown","wealthy"], answer:0,
+    hints:["A notorious criminal is well-known — but not in a good way.","It's like 'famous,' but with negative reputation baked in."],
+    explain:"Notorious means famous, specifically for something bad." },
+  { id:"s-1-5", type:"synonym", difficulty:1, prompt:"Choose the word most similar in meaning to: SUBSTANTIAL",
+    choices:["tiny","considerable","fragile","silly"], answer:1,
+    hints:["A substantial meal fills you up.","It describes something large in size, value, or importance."],
+    explain:"Substantial means of considerable size, value, or importance." },
+  { id:"s-2-1", type:"synonym", difficulty:2, prompt:"Choose the word most similar in meaning to: GARRULOUS",
+    choices:["silent","talkative","grumpy","forgetful"], answer:1,
+    hints:["Picture an uncle at Thanksgiving who won't stop telling stories.","It describes excessive talking, especially about trivial things."],
+    explain:"Garrulous means excessively talkative, especially on trivial matters." },
+  { id:"s-2-2", type:"synonym", difficulty:2, prompt:"Choose the word most similar in meaning to: SURREPTITIOUS",
+    choices:["obvious","secret","loud","honest"], answer:1,
+    hints:["A spy operates this way.","Hidden, sneaky actions to avoid being noticed."],
+    explain:"Surreptitious means done in a secret or stealthy way." },
+  { id:"s-2-3", type:"synonym", difficulty:2, prompt:"Choose the word most similar in meaning to: LACONIC",
+    choices:["wordy","brief","emotional","cheerful"], answer:1,
+    hints:["The opposite of long-winded.","Using very few words — terse and to the point."],
+    explain:"Laconic means using very few words; concise to the point of seeming blunt." },
+  { id:"s-2-4", type:"synonym", difficulty:2, prompt:"Choose the word most similar in meaning to: PLACATE",
+    choices:["enrage","appease","ignore","question"], answer:1,
+    hints:["What you do with a screaming toddler.","Soothing someone's anger by giving in or offering comfort."],
+    explain:"To placate is to appease — to make someone less angry." },
+  { id:"s-2-5", type:"synonym", difficulty:2, prompt:"Choose the word most similar in meaning to: ASTUTE",
+    choices:["foolish","perceptive","clumsy","loud"], answer:1,
+    hints:["An astute investor sees opportunities others miss.","Sharp judgment and ability to read situations."],
+    explain:"Astute means having sharp powers of judgment; shrewd and perceptive." },
+  { id:"s-2-6", type:"synonym", difficulty:2, prompt:"Choose the word most similar in meaning to: VORACIOUS",
+    choices:["picky","insatiable","slow","quiet"], answer:1,
+    hints:["A voracious reader devours book after book.","A hunger or appetite that can't be filled."],
+    explain:"Voracious means having a huge appetite — wanting or consuming great quantities." },
+  { id:"s-2-7", type:"synonym", difficulty:2, prompt:"Choose the word most similar in meaning to: CAPRICIOUS",
+    choices:["steady","unpredictable","cautious","gentle"], answer:1,
+    hints:["Spring weather is often this — sunny one minute, stormy the next.","Moods change suddenly for no clear reason."],
+    explain:"Capricious means given to sudden, unpredictable changes of mood; whimsical." },
+  { id:"s-3-1", type:"synonym", difficulty:3, prompt:"Choose the word most similar in meaning to: PERFIDIOUS",
+    choices:["loyal","treacherous","careful","honest"], answer:1,
+    hints:["Latin root 'fid' means faith. The 'per-' twists it.","Someone who breaks faith — a betrayer."],
+    explain:"Perfidious means deceitful and untrustworthy. Latin 'per' (against) + 'fides' (faith)." },
+  { id:"s-3-2", type:"synonym", difficulty:3, prompt:"Choose the word most similar in meaning to: SAGACIOUS",
+    choices:["youthful","wise","rash","timid"], answer:1,
+    hints:["A 'sage' is a wise person — same root.","Deep, judgment-rich wisdom."],
+    explain:"Sagacious means having keen mental discernment; wise." },
+  { id:"s-3-3", type:"synonym", difficulty:3, prompt:"Choose the word most similar in meaning to: PROPITIOUS",
+    choices:["unlucky","favorable","hostile","ordinary"], answer:1,
+    hints:["A propitious moment is the perfect time to act.","Circumstances that signal a likely good outcome."],
+    explain:"Propitious means giving or indicating a good chance of success; favorable." },
+  { id:"s-3-4", type:"synonym", difficulty:3, prompt:"Choose the word most similar in meaning to: UBIQUITOUS",
+    choices:["rare","everywhere","ancient","tiny"], answer:1,
+    hints:["Smartphones today are this.","Appearing or existing everywhere at once."],
+    explain:"Ubiquitous means present everywhere. From Latin 'ubique' meaning 'everywhere.'" },
+  { id:"s-3-5", type:"synonym", difficulty:3, prompt:"Choose the word most similar in meaning to: PUSILLANIMOUS",
+    choices:["brave","cowardly","clever","kind"], answer:1,
+    hints:["The Latin roots mean 'small spirit' — a small, weak soul.","Someone who shrinks from danger or difficulty."],
+    explain:"Pusillanimous means showing a lack of courage. Latin 'pusillus' (very small) + 'animus' (spirit)." },
+  { id:"s-3-6", type:"synonym", difficulty:3, prompt:"Choose the word most similar in meaning to: OSTENTATIOUS",
+    choices:["modest","showy","quiet","plain"], answer:1,
+    hints:["A gold-plated sports car parked on the front lawn.","Deliberately flashy display intended to impress."],
+    explain:"Ostentatious means characterized by vulgar or pretentious display." },
+  { id:"s-3-7", type:"synonym", difficulty:3, prompt:"Choose the word most similar in meaning to: TACITURN",
+    choices:["chatty","reserved","angry","patient"], answer:1,
+    hints:["The Latin root means 'silent' — same as in 'tacit'.","Someone who habitually says very little."],
+    explain:"Taciturn means reserved or uncommunicative in speech; saying little by nature." },
+
+  // ===== ANTONYMS =====
+  { id:"n-1-1", type:"antonym", difficulty:1, prompt:"Choose the OPPOSITE of: CAUTIOUS",
+    choices:["careful","reckless","quiet","kind"], answer:1,
+    hints:["A cautious driver checks twice. The opposite kind of driver?","Someone who acts without thinking about consequences."],
+    explain:"Cautious means careful to avoid danger; reckless means heedless of danger." },
+  { id:"n-1-2", type:"antonym", difficulty:1, prompt:"Choose the OPPOSITE of: BARREN",
+    choices:["empty","fertile","cold","high"], answer:1,
+    hints:["Barren land grows nothing. What kind of land grows lots of crops?","Word farmers use for rich, productive soil."],
+    explain:"Barren means unable to produce vegetation; fertile means productive and abundant." },
+  { id:"n-1-3", type:"antonym", difficulty:1, prompt:"Choose the OPPOSITE of: COMPLEX",
+    choices:["difficult","simple","heavy","strong"], answer:1,
+    hints:["A complex problem has many parts.","Something easy and straightforward?"],
+    explain:"Complex means complicated; simple means straightforward." },
+  { id:"n-1-4", type:"antonym", difficulty:1, prompt:"Choose the OPPOSITE of: HAUGHTY",
+    choices:["proud","humble","quick","loud"], answer:1,
+    hints:["Haughty means arrogantly looking down on others.","A person who never brags and treats everyone as equals."],
+    explain:"Haughty means arrogantly superior; humble means modest and unassuming." },
+  { id:"n-1-5", type:"antonym", difficulty:1, prompt:"Choose the OPPOSITE of: EXPAND",
+    choices:["grow","contract","build","push"], answer:1,
+    hints:["When something expands, it gets bigger.","Metals do this when they cool down."],
+    explain:"Expand means to grow larger; contract means to shrink." },
+  { id:"n-2-1", type:"antonym", difficulty:2, prompt:"Choose the OPPOSITE of: INDIGENT",
+    choices:["wealthy","angry","clever","native"], answer:0,
+    hints:["Indigent describes someone in poverty.","Don't confuse with 'indignant' (angry). Indigent = poor."],
+    explain:"Indigent means very poor; wealthy means rich." },
+  { id:"n-2-2", type:"antonym", difficulty:2, prompt:"Choose the OPPOSITE of: VERBOSE",
+    choices:["silent","concise","loud","correct"], answer:1,
+    hints:["A verbose essay uses far too many words.","Concise means brief and to the point."],
+    explain:"Verbose means using more words than necessary; concise means saying much in few words." },
+  { id:"n-2-3", type:"antonym", difficulty:2, prompt:"Choose the OPPOSITE of: BENIGN",
+    choices:["gentle","malignant","light","slow"], answer:1,
+    hints:["A benign tumor is harmless. The medical opposite?","'Bene-' = good; 'mal-' = bad."],
+    explain:"Benign means harmless; malignant means harmful." },
+  { id:"n-2-4", type:"antonym", difficulty:2, prompt:"Choose the OPPOSITE of: ZENITH",
+    choices:["peak","nadir","middle","center"], answer:1,
+    hints:["The zenith is the highest point.","Lowest point — four-letter word starting with N."],
+    explain:"Zenith is the highest point; nadir is the lowest point." },
+  { id:"n-2-5", type:"antonym", difficulty:2, prompt:"Choose the OPPOSITE of: FRUGAL",
+    choices:["thrifty","extravagant","honest","generous"], answer:1,
+    hints:["A frugal person never wastes money.","'Generous' isn't quite right — opposite of frugal is wasteful spending."],
+    explain:"Frugal means careful with money; extravagant means spending lavishly." },
+  { id:"n-2-6", type:"antonym", difficulty:2, prompt:"Choose the OPPOSITE of: SQUANDER",
+    choices:["waste","conserve","steal","earn"], answer:1,
+    hints:["To squander an inheritance is to blow through it carelessly.","Saving and protecting resources."],
+    explain:"To squander is to waste recklessly; to conserve is to save and protect." },
+  { id:"n-2-7", type:"antonym", difficulty:2, prompt:"Choose the OPPOSITE of: ORTHODOX",
+    choices:["traditional","heretical","sacred","public"], answer:1,
+    hints:["Orthodox means following established beliefs.","Going against accepted doctrine?"],
+    explain:"Orthodox conforms to established beliefs; heretical contradicts them." },
+  { id:"n-3-1", type:"antonym", difficulty:3, prompt:"Choose the OPPOSITE of: LUCID",
+    choices:["clear","abstruse","simple","bright"], answer:1,
+    hints:["Lucid means crystal clear and easy to understand.","Fancy word starting with 'a-' meaning hidden, obscure."],
+    explain:"Lucid means clear; abstruse means difficult to understand or obscure." },
+  { id:"n-3-2", type:"antonym", difficulty:3, prompt:"Choose the OPPOSITE of: PROFLIGATE",
+    choices:["wasteful","abstemious","wealthy","quick"], answer:1,
+    hints:["Profligate means recklessly extravagant.","Someone with strict self-restraint."],
+    explain:"Profligate means recklessly wasteful; abstemious means showing strict self-restraint." },
+  { id:"n-3-3", type:"antonym", difficulty:3, prompt:"Choose the OPPOSITE of: ASSIDUOUS",
+    choices:["diligent","indolent","clever","kind"], answer:1,
+    hints:["Assiduous means showing great care and persistent effort.","Don't pick 'diligent' — that's a synonym. The opposite means lazy."],
+    explain:"Assiduous means persistent effort; indolent means habitually lazy." },
+  { id:"n-3-4", type:"antonym", difficulty:3, prompt:"Choose the OPPOSITE of: EQUIVOCAL",
+    choices:["ambiguous","unequivocal","equal","silent"], answer:1,
+    hints:["Equivocal means deliberately vague.","Opposite means leaving zero room for doubt."],
+    explain:"Equivocal means open to multiple interpretations; unequivocal leaves no doubt." },
+  { id:"n-3-5", type:"antonym", difficulty:3, prompt:"Choose the OPPOSITE of: NEFARIOUS",
+    choices:["evil","virtuous","loud","ancient"], answer:1,
+    hints:["A nefarious plot is wickedly evil. Opposite of evil?","Word for moral excellence."],
+    explain:"Nefarious means extremely wicked; virtuous means having high moral standards." },
+  { id:"n-3-6", type:"antonym", difficulty:3, prompt:"Choose the OPPOSITE of: ESOTERIC",
+    choices:["specialized","exoteric","secret","ancient"], answer:1,
+    hints:["Esoteric means understood by only a small specialized group.","Two words differ by one letter — eso (inside) vs. exo (outside)."],
+    explain:"Esoteric is for a small group; exoteric is suitable for the general public." },
+  { id:"n-3-7", type:"antonym", difficulty:3, prompt:"Choose the OPPOSITE of: MITIGATE",
+    choices:["soften","aggravate","clarify","accept"], answer:1,
+    hints:["To mitigate a problem is to make it less severe.","Word that means to make something worse."],
+    explain:"To mitigate is to make less severe; to aggravate is to make worse." },
+
+  // ===== VOCAB =====
+  { id:"v-1-1", type:"vocab", difficulty:1, prompt:"What does INDIFFERENT mean?",
+    choices:["showing no interest or concern","very angry","extremely kind","always changing"], answer:0,
+    hints:["A shrug. 'Meh.'","Neither liking nor disliking — just not caring."],
+    explain:"Indifferent means having no particular interest or sympathy; unconcerned." },
+  { id:"v-1-2", type:"vocab", difficulty:1, prompt:"What does VIGILANT mean?",
+    choices:["sleepy","keeping careful watch","hungry","quiet"], answer:1,
+    hints:["A guard who never lets attention slip.","Think of a vigil — staying awake and alert."],
+    explain:"Vigilant means keeping careful watch for danger; alert and watchful." },
+  { id:"v-1-3", type:"vocab", difficulty:1, prompt:"What does CONFORM mean?",
+    choices:["go against","comply with rules or norms","destroy","question"], answer:1,
+    hints:["School uniforms are designed for students to do this.","Behave in agreement with what others expect."],
+    explain:"To conform is to comply with rules or conventions." },
+  { id:"v-1-4", type:"vocab", difficulty:1, prompt:"What does DEMOLISH mean?",
+    choices:["build up","completely destroy","decorate","praise"], answer:1,
+    hints:["What a wrecking ball does.","Opposite of construct."],
+    explain:"To demolish is to tear down completely." },
+  { id:"v-1-5", type:"vocab", difficulty:1, prompt:"What does CONSPICUOUS mean?",
+    choices:["hidden","clearly visible; standing out","polite","sleepy"], answer:1,
+    hints:["A bright red car in a parking lot of gray ones.","Anything easily seen or noticed."],
+    explain:"Conspicuous means standing out so as to be clearly visible." },
+  { id:"v-2-1", type:"vocab", difficulty:2, prompt:"What does PRAGMATIC mean?",
+    choices:["dreamy and idealistic","practical; focused on what works","extremely cautious","poetic"], answer:1,
+    hints:["A pragmatic person focuses on what actually works.","Problem-solver: 'what's the realistic path forward?'"],
+    explain:"Pragmatic means dealing with things sensibly and realistically." },
+  { id:"v-2-2", type:"vocab", difficulty:2, prompt:"What does INDIGNANT mean?",
+    choices:["broke","angry at unfair treatment","very confused","extremely tired"], answer:1,
+    hints:["The feeling when someone cuts in line.","Righteous anger at something unfair."],
+    explain:"Indignant means feeling anger at something unjust. Don't confuse with 'indigent' (poor)." },
+  { id:"v-2-3", type:"vocab", difficulty:2, prompt:"What does AUSTERE mean?",
+    choices:["wildly decorated","severe; plain and strict","cheerful","wealthy"], answer:1,
+    hints:["A monk's bare stone room.","Strict person or setting stripped of comfort."],
+    explain:"Austere means severe; lacking adornment or comfort." },
+  { id:"v-2-4", type:"vocab", difficulty:2, prompt:"What does INNATE mean?",
+    choices:["learned in school","inborn; existing from birth","very rare","forgotten"], answer:1,
+    hints:["A baby's instinct to cry when hungry.","Qualities you're born with."],
+    explain:"Innate means inborn; existing from birth as an inherent quality." },
+  { id:"v-2-5", type:"vocab", difficulty:2, prompt:"What does IMPETUOUS mean?",
+    choices:["calm and patient","acting suddenly without thought","quietly modest","extremely poor"], answer:1,
+    hints:["Quitting your job in a fit of frustration with no plan.","Acting on impulse without considering consequences."],
+    explain:"Impetuous means acting quickly and without thought; rash and impulsive." },
+  { id:"v-2-6", type:"vocab", difficulty:2, prompt:"What does PRECARIOUS mean?",
+    choices:["safe and stable","dangerously unstable","wealthy","planned in advance"], answer:1,
+    hints:["A vase balanced on the very edge of a shelf.","Risky, unstable position."],
+    explain:"Precarious means dangerously likely to fall or fail." },
+  { id:"v-2-7", type:"vocab", difficulty:2, prompt:"What does GREGARIOUS mean?",
+    choices:["sociable; loving company","prone to lying","very generous","silent"], answer:0,
+    hints:["The kid at the party who knows everyone.","Energized by groups of people."],
+    explain:"Gregarious means fond of company; sociable. From Latin 'grex' meaning 'flock'." },
+  { id:"v-3-1", type:"vocab", difficulty:3, prompt:"What does QUIXOTIC mean?",
+    choices:["extremely practical","exceedingly idealistic and unrealistic","very fast","strictly logical"], answer:1,
+    hints:["From a Spanish novel about a knight tilting at windmills.","Noble but hopelessly impractical pursuits."],
+    explain:"Quixotic means exceedingly idealistic; unrealistic. From Cervantes's Don Quixote." },
+  { id:"v-3-2", type:"vocab", difficulty:3, prompt:"What does INSIDIOUS mean?",
+    choices:["working in a slow, hidden, harmful way","extremely loud","openly aggressive","wonderfully helpful"], answer:0,
+    hints:["A disease that does damage for years before symptoms appear.","Harm proceeding in a gradual, subtle way."],
+    explain:"Insidious means proceeding gradually and subtly with harmful effects." },
+  { id:"v-3-3", type:"vocab", difficulty:3, prompt:"What does DIDACTIC mean?",
+    choices:["intended to teach, often morally","extremely funny","wildly creative","scientifically rigorous"], answer:0,
+    hints:["A children's fable like 'The Tortoise and the Hare'.","Content whose main purpose is instruction."],
+    explain:"Didactic means intended to teach, particularly in moral lessons." },
+  { id:"v-3-4", type:"vocab", difficulty:3, prompt:"What does PROSAIC mean?",
+    choices:["poetic and beautiful","commonplace; lacking imagination","extremely complex","mysteriously hidden"], answer:1,
+    hints:["Opposite of poetic. Like a grocery list compared to a sonnet.","Ordinary, dull, everyday things."],
+    explain:"Prosaic means commonplace; lacking poetic beauty." },
+  { id:"v-3-5", type:"vocab", difficulty:3, prompt:"What does CIRCUMSPECT mean?",
+    choices:["wandering aimlessly","cautious; considering all consequences","extremely angry","openly aggressive"], answer:1,
+    hints:["The roots mean 'to look around'.","Prudent caution — examining all angles."],
+    explain:"Circumspect means wary. Latin 'circum' (around) + 'spectare' (to look)." },
+  { id:"v-3-6", type:"vocab", difficulty:3, prompt:"What does OBSEQUIOUS mean?",
+    choices:["openly rude","excessively eager to please; fawning","extremely independent","secretly hostile"], answer:1,
+    hints:["A character who bows and scrapes to the boss.","Flattery so excessive it feels insincere."],
+    explain:"Obsequious means fawningly eager to please; servile." },
+  { id:"v-3-7", type:"vocab", difficulty:3, prompt:"What does PERSPICACIOUS mean?",
+    choices:["sweaty","having keen mental insight","very quiet","easily fooled"], answer:1,
+    hints:["Don't confuse with 'perspiration' (sweat).","Sees through to the truth quickly."],
+    explain:"Perspicacious means having keen insight; mentally sharp." },
+  { id:"v-3-8", type:"vocab", difficulty:3, prompt:"What does PARAGON mean?",
+    choices:["a model of excellence","a difficult puzzle","a logical contradiction","an empty promise"], answer:0,
+    hints:["A 'paragon of virtue' is held up as a perfect example.","Perfect example of a quality."],
+    explain:"A paragon is a perfect example — the gold standard." },
+  { id:"v-3-9", type:"vocab", difficulty:3, prompt:"What does INCHOATE mean?",
+    choices:["fully developed","just beginning; not fully formed","extremely angry","perfectly clear"], answer:1,
+    hints:["A startup with just an idea and no product.","Earliest, undeveloped stages."],
+    explain:"Inchoate means just begun and not fully formed; rudimentary." }
+];
+
+
+const QUESTION_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const TYPE_META = {
+  analogy: { label: "Analogy", short: "ANL", cls: "t-analogy" },
+  synonym: { label: "Synonym", short: "SYN", cls: "t-synonym" },
+  antonym: { label: "Antonym", short: "ANT", cls: "t-antonym" },
+  vocab:   { label: "Vocab",   short: "VOC", cls: "t-vocab" }
+};
+const DIFF_META = {
+  1: { name: "Foundational", cls: "d1" },
+  2: { name: "Challenging",  cls: "d2" },
+  3: { name: "Elite",        cls: "d3" }
+};
+
+const KEYS = { HISTORY: "scat_history_v1", WRONG: "scat_wrong_v1" };
+function loadJSON(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch (e) { return fallback; }
+}
+function saveJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch (e) { console.warn("Save failed:", e); }
+}
+let HISTORY = loadJSON(KEYS.HISTORY, []);
+let WRONG   = loadJSON(KEYS.WRONG, {});
+
+const state = {
+  tab: "practice",
+  filterTypes: ["analogy", "synonym", "antonym", "vocab"],
+  filterDiffs: [1, 2, 3],
+  pool: [],
+  index: 0,
+  responses: [],
+  hintLevel: 0,
+  testSaved: false,
+  viewingTestId: null
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function shuffleChoices(q) {
+  const indexed = q.choices.map((c, i) => ({ text: c, original: i }));
+  const sh = shuffle(indexed);
+  return { choices: sh.map(c => c.text), answer: sh.findIndex(c => c.original === q.answer) };
+}
+function buildPool() {
+  const filtered = QUESTIONS.filter(q =>
+    state.filterTypes.includes(q.type) && state.filterDiffs.includes(q.difficulty));
+  state.pool = shuffle(filtered).map(q => {
+    const sh = shuffleChoices(q);
+    return { ...q, shuffledChoices: sh.choices, shuffledAnswer: sh.answer };
+  });
+  state.responses = state.pool.map(() => null);
+  state.index = 0;
+  state.hintLevel = 0;
+  state.testSaved = false;
+}
+function formatPrompt(text) {
+  let out = text.replace(/_{2,}/g, '<span class="blank">&nbsp;</span>');
+  out = out.replace(/\b([A-Z]{2,})\b/g, '<span class="word">$1</span>');
+  return out;
+}
+function formatDate(ts) {
+  const d = new Date(ts);
+  const now = new Date();
+  const sameDay = d.toDateString() === now.toDateString();
+  if (sameDay) return "Today, " + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) +
+    ', ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+function score(responses) {
+  let answered = 0, correct = 0;
+  for (const r of responses) {
+    if (r) { answered++; if (r.correct) correct++; }
+  }
+  return { correct, answered, total: responses.length };
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  state.viewingTestId = null;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+  render();
+}
+function refreshBadges() {
+  const histBadge = document.getElementById("histBadge");
+  const reviewBadge = document.getElementById("reviewBadge");
+  if (HISTORY.length > 0) { histBadge.textContent = HISTORY.length; histBadge.style.display = ""; }
+  else { histBadge.style.display = "none"; }
+  const wrongIds = Object.keys(WRONG).filter(k => QUESTION_BY_ID[k]);
+  if (wrongIds.length > 0) { reviewBadge.textContent = wrongIds.length; reviewBadge.style.display = ""; }
+  else { reviewBadge.style.display = "none"; }
+}
+function refreshTopStats() {
+  const stats = document.getElementById("topStats");
+  if (state.tab === "practice" && !state.viewingTestId) {
+    stats.style.display = "";
+    document.getElementById("qTotal").textContent = state.pool.length;
+    document.getElementById("qIndex").textContent =
+      state.pool.length === 0 ? 0 : Math.min(state.index + 1, state.pool.length);
+    document.getElementById("score").textContent = score(state.responses).correct;
+  } else {
+    stats.style.display = "none";
+  }
+}
+function render() {
+  refreshBadges();
+  refreshTopStats();
+  const view = document.getElementById("view");
+  if (state.viewingTestId) view.innerHTML = renderTestWrongAnswers(state.viewingTestId);
+  else if (state.tab === "practice") view.innerHTML = renderPractice();
+  else if (state.tab === "history") view.innerHTML = renderHistory();
+  else if (state.tab === "review") view.innerHTML = renderReview();
+  bindHandlers();
+}
+
+function renderFilters() {
+  const typePills = Object.entries(TYPE_META).map(([key, m]) => {
+    const active = state.filterTypes.includes(key) ? "active" : "";
+    return '<button class="pill ' + active + '" data-type="' + key + '"><span class="dot"></span>' + m.label + '</button>';
+  }).join("");
+  const diffPills = [1,2,3].map(d => {
+    const active = state.filterDiffs.includes(d) ? "active" : "";
+    return '<button class="pill ' + active + '" data-diff="' + d + '"><span class="dot"></span>' + DIFF_META[d].name + '</button>';
+  }).join("");
+  return `
+    <div class="controls-wrap">
+      <div class="control-row"><span class="label">Type</span>${typePills}</div>
+      <div class="control-row"><span class="label">Level</span>${diffPills}
+        <button class="btn ghost" data-action="restart" style="margin-left: auto;">↻ New Test</button>
+      </div>
+      <div class="filter-hint">Tap to toggle — pick any combination of types and levels</div>
+    </div>`;
+}
+
+function renderPractice() {
+  const filtersHtml = renderFilters();
+  if (state.pool.length === 0) {
+    return filtersHtml + `<div class="empty-state">
+      <h3>No questions match your selection</h3>
+      <p>Pick at least one type and one difficulty.</p></div>`;
+  }
+  if (state.responses.every(r => r !== null)) {
+    if (!state.testSaved) { saveTestToHistory(); state.testSaved = true; }
+    return filtersHtml + renderSessionEnd();
+  }
+  const q = state.pool[state.index];
+  const r = state.responses[state.index];
+  const letters = ["A", "B", "C", "D"];
+  const markers = state.responses.map((resp, i) => {
+    let cls = "marker";
+    if (resp) cls += resp.correct ? " correct" : " wrong";
+    if (i === state.index) cls += " current";
+    return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+  }).join("");
+  const choicesHtml = q.shuffledChoices.map((c, i) => {
+    let cls = "choice";
+    if (r) {
+      if (i === q.shuffledAnswer) cls += " correct";
+      else if (i === r.userChoice) cls += " wrong";
+    }
+    const disabled = r ? "disabled" : "";
+    return '<button class="' + cls + '" ' + disabled + ' data-choose="' + i + '"><span class="letter">' + letters[i] + '</span><span>' + c + '</span></button>';
+  }).join("");
+  const tm = TYPE_META[q.type];
+  const dm = DIFF_META[q.difficulty];
+  const explainHtml = r ? `<div class="explain-box show"><span class="label">Why</span>${q.explain}</div>` :
+    `<div class="explain-box"><span class="label">Why</span></div>`;
+  const progress = (state.responses.filter(x => x !== null).length / state.pool.length) * 100;
+  const isLast = state.index >= state.pool.length - 1;
+  const allAnswered = state.responses.every(x => x !== null);
+  return filtersHtml + `
+    <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+    <div class="marker-row">${markers}</div>
+    <div class="card" data-type-color="${q.type}">
+      <div class="card-tags">
+        <span class="card-tag ${tm.cls}">${tm.label}</span>
+        <span class="card-tag ${dm.cls}">${dm.name}</span>
+      </div>
+      <div class="qnum">Question ${state.index + 1} of ${state.pool.length}</div>
+      <div class="prompt">${formatPrompt(q.prompt)}</div>
+      <div class="choices">${choicesHtml}</div>
+      <div class="hint-box" id="hintBox">
+        <span class="hint-label">Hint</span>
+        <div id="hintContent"></div>
+      </div>
+      ${explainHtml}
+      <div class="actions">
+        <button class="btn ghost" data-action="back" ${state.index === 0 ? "disabled" : ""}>← Back</button>
+        <button class="btn ghost" id="hintBtn" data-action="hint" ${r ? "disabled" : ""}>💡 Hint</button>
+        ${r ? "" : '<button class="btn ghost" data-action="skip">Skip →</button>'}
+        <button class="btn" data-action="next" ${isLast && !allAnswered && !r ? "disabled" : ""}>${isLast ? (allAnswered ? "Finish" : "Next →") : "Next →"}</button>
+      </div>
+    </div>`;
+}
+
+function renderSessionEnd() {
+  const s = score(state.responses);
+  const pct = s.total === 0 ? 0 : Math.round((s.correct / s.total) * 100);
+  const wrongCount = state.responses.filter(r => r && !r.correct).length;
+  const wrongLine = wrongCount > 0 ? `${wrongCount} saved to <strong>Review</strong> tab` : `Perfect — no questions to review`;
+  return `<div class="card session-end" data-type-color="vocab">
+    <h2>${pct}%</h2>
+    <div class="score">${s.correct} of ${s.total} correct · ${wrongLine}</div>
+    <div class="end-actions">
+      <button class="btn" data-action="restart">↻ New Test</button>
+      ${wrongCount > 0 ? '<button class="btn ghost" data-action="goto-review">Review wrong answers</button>' : ""}
+      <button class="btn ghost" data-action="goto-history">View history</button>
+    </div></div>`;
+}
+
+function renderHistory() {
+  if (HISTORY.length === 0) {
+    return `<div class="empty-state">
+      <h3>No saved tests yet</h3>
+      <p>Complete a practice session and it'll be saved here automatically.</p>
+      <button class="btn" data-action="goto-practice">Start a test</button></div>`;
+  }
+  const sorted = [...HISTORY].sort((a, b) => b.completedAt - a.completedAt);
+  const items = sorted.map(test => {
+    const pct = test.total === 0 ? 0 : Math.round((test.correct / test.total) * 100);
+    const cls = pct >= 80 ? "good" : pct >= 60 ? "ok" : "bad";
+    const types = [...new Set(test.responses.map(r => QUESTION_BY_ID[r.questionId]?.type).filter(Boolean))];
+    const typeTags = types.map(t => '<span class="mini-tag ' + TYPE_META[t].cls + '">' + TYPE_META[t].short + '</span>').join("");
+    const diffs = [...new Set(test.responses.map(r => QUESTION_BY_ID[r.questionId]?.difficulty).filter(Boolean))].sort();
+    const diffTags = diffs.map(d => '<span class="mini-tag">' + DIFF_META[d].name + '</span>').join("");
+    const wrongInTest = test.responses.filter(r => !r.correct).length;
+    const wrongLine = wrongInTest > 0 ? ` · ${wrongInTest} wrong` : "";
+    return `<div class="history-item">
+      <div class="history-meta">
+        <div class="history-date">${formatDate(test.completedAt)}</div>
+        <div class="history-summary">${test.correct}/${test.total} correct${wrongLine}</div>
+        <div class="history-tags">${typeTags}${diffTags}</div>
+      </div>
+      <div class="history-score ${cls}">${pct}<span class="pct">%</span></div>
+      <div class="history-actions">
+        ${wrongInTest > 0 ? '<button class="btn ghost" data-view-test="' + test.id + '">View wrong</button>' : ""}
+        <button class="btn ghost danger" data-delete-test="${test.id}" title="Delete">×</button>
+      </div></div>`;
+  }).join("");
+  const totalTests = HISTORY.length;
+  const avgPct = Math.round(HISTORY.reduce((sum, t) => sum + (t.total ? (t.correct / t.total) * 100 : 0), 0) / totalTests);
+  return `<div class="controls-wrap">
+    <div class="stat-row">
+      <div>
+        <div class="label-mono">Lifetime stats</div>
+        <div class="summary">${totalTests} tests · ${avgPct}% avg</div>
+      </div>
+      <button class="btn ghost danger" data-action="clear-history">Clear all history</button>
+    </div></div>
+    ${items}`;
+}
+
+function renderTestWrongAnswers(testId) {
+  const test = HISTORY.find(t => t.id === testId);
+  if (!test) return renderHistory();
+  const wrongResponses = test.responses.filter(r => !r.correct);
+  if (wrongResponses.length === 0) {
+    return `<button class="breadcrumb" data-action="goto-history">← Back to history</button>
+      <div class="empty-state"><h3>Perfect test — no wrong answers</h3></div>`;
+  }
+  const items = wrongResponses.map(r => {
+    const q = QUESTION_BY_ID[r.questionId];
+    if (!q) return "";
+    const tm = TYPE_META[q.type];
+    const dm = DIFF_META[q.difficulty];
+    const yourText = r.userChoice >= 0 ? r.shuffledChoices[r.userChoice] : "(skipped)";
+    const correctText = r.shuffledChoices[r.shuffledAnswer];
+    return `<div class="review-q">
+      <div style="display:flex; gap:6px; margin-bottom: 10px;">
+        <span class="card-tag ${tm.cls}" style="position:static;">${tm.label}</span>
+        <span class="card-tag ${dm.cls}" style="position:static;">${dm.name}</span>
+      </div>
+      <div class="review-prompt">${formatPrompt(q.prompt)}</div>
+      <div class="review-row your"><span class="lbl">Your pick</span><span class="val">${yourText}</span></div>
+      <div class="review-row right"><span class="lbl">Correct</span><span class="val">${correctText}</span></div>
+      <div class="review-explain">${q.explain}</div>
+    </div>`;
+  }).join("");
+  return `<button class="breadcrumb" data-action="goto-history">← Back to history</button>
+    <div style="margin-bottom: 16px;">
+      <div class="label-mono">${formatDate(test.completedAt)}</div>
+      <h2 style="font-size: 28px; font-weight: 800;">Wrong answers · ${wrongResponses.length} of ${test.total}</h2>
+    </div>
+    ${items}`;
+}
+
+function renderReview() {
+  const wrongIds = Object.keys(WRONG).filter(id => QUESTION_BY_ID[id])
+    .sort((a, b) => (WRONG[b].lastWrongAt || 0) - (WRONG[a].lastWrongAt || 0));
+  if (wrongIds.length === 0) {
+    return `<div class="empty-state">
+      <h3>Nothing to review yet</h3>
+      <p>Questions you miss will show up here so you can drill them.</p>
+      <button class="btn" data-action="goto-practice">Start a test</button></div>`;
+  }
+  const items = wrongIds.map(id => {
+    const q = QUESTION_BY_ID[id];
+    const w = WRONG[id];
+    const tm = TYPE_META[q.type];
+    const dm = DIFF_META[q.difficulty];
+    return `<div class="review-q">
+      <div style="display:flex; gap:6px; margin-bottom: 10px; align-items:center; justify-content: space-between; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px;">
+          <span class="card-tag ${tm.cls}" style="position:static;">${tm.label}</span>
+          <span class="card-tag ${dm.cls}" style="position:static;">${dm.name}</span>
+        </div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.6;">
+          Missed ${w.wrongCount}× · last ${formatDate(w.lastWrongAt)}
+        </span>
+      </div>
+      <div class="review-prompt">${formatPrompt(q.prompt)}</div>
+      <div class="review-row right"><span class="lbl">Correct</span><span class="val">${q.choices[q.answer]}</span></div>
+      <div class="review-explain">${q.explain}</div>
+    </div>`;
+  }).join("");
+  return `<div class="controls-wrap">
+    <div class="stat-row">
+      <div>
+        <div class="label-mono">Wrong-answer log</div>
+        <div class="summary">${wrongIds.length} questions to study</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" data-action="practice-wrong">Practice wrong only</button>
+        <button class="btn ghost danger" data-action="clear-wrong">Clear log</button>
+      </div>
+    </div></div>
+    ${items}`;
+}
+
+function answer(choice) {
+  if (state.responses[state.index]) return;
+  const q = state.pool[state.index];
+  const correct = choice === q.shuffledAnswer;
+  state.responses[state.index] = {
+    questionId: q.id,
+    userChoice: choice,
+    correct,
+    shuffledChoices: q.shuffledChoices,
+    shuffledAnswer: q.shuffledAnswer
+  };
+  if (!correct) {
+    const existing = WRONG[q.id] || { wrongCount: 0 };
+    WRONG[q.id] = {
+      wrongCount: existing.wrongCount + 1,
+      lastWrongAt: Date.now(),
+      lastUserChoice: q.shuffledChoices[choice]
+    };
+    saveJSON(KEYS.WRONG, WRONG);
+  }
+  render();
+}
+function skipQuestion() {
+  const q = state.pool[state.index];
+  state.responses[state.index] = {
+    questionId: q.id, userChoice: -1, correct: false,
+    shuffledChoices: q.shuffledChoices, shuffledAnswer: q.shuffledAnswer, skipped: true
+  };
+  const existing = WRONG[q.id] || { wrongCount: 0 };
+  WRONG[q.id] = {
+    wrongCount: existing.wrongCount + 1,
+    lastWrongAt: Date.now(),
+    lastUserChoice: "(skipped)"
+  };
+  saveJSON(KEYS.WRONG, WRONG);
+  nextQuestion();
+}
+function showHint() {
+  const q = state.pool[state.index];
+  if (state.responses[state.index]) return;
+  if (state.hintLevel >= q.hints.length) return;
+  state.hintLevel++;
+  const items = q.hints.slice(0, state.hintLevel)
+    .map((h, i) => '<div class="hint-content"><strong>Hint ' + (i + 1) + ':</strong> ' + h + '</div>').join("");
+  const box = document.getElementById("hintBox");
+  const content = document.getElementById("hintContent");
+  if (box && content) {
+    content.innerHTML = items;
+    box.classList.add("show");
+    const btn = document.getElementById("hintBtn");
+    if (btn) {
+      if (state.hintLevel >= q.hints.length) {
+        btn.disabled = true;
+        btn.textContent = "💡 No more hints";
+      } else {
+        btn.textContent = "💡 Hint (" + (q.hints.length - state.hintLevel) + " left)";
+      }
+    }
+  }
+}
+function nextQuestion() {
+  if (state.index < state.pool.length - 1) {
+    state.index++;
+    state.hintLevel = 0;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    if (state.responses.every(r => r !== null)) render();
+    else {
+      const firstUnanswered = state.responses.findIndex(r => r === null);
+      if (firstUnanswered >= 0) {
+        state.index = firstUnanswered;
+        state.hintLevel = 0;
+        render();
+      }
+    }
+  }
+}
+function backQuestion() {
+  if (state.index > 0) {
+    state.index--;
+    state.hintLevel = 0;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+function jumpTo(i) {
+  if (i < 0 || i >= state.pool.length) return;
+  state.index = i;
+  state.hintLevel = 0;
+  render();
+}
+function saveTestToHistory() {
+  const s = score(state.responses);
+  const test = {
+    id: "t-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    completedAt: Date.now(),
+    correct: s.correct,
+    total: s.total,
+    responses: state.responses.map(r => ({
+      questionId: r.questionId,
+      userChoice: r.userChoice,
+      correct: r.correct,
+      shuffledChoices: r.shuffledChoices,
+      shuffledAnswer: r.shuffledAnswer
+    }))
+  };
+  HISTORY.push(test);
+  if (HISTORY.length > 50) {
+    HISTORY = HISTORY.sort((a, b) => b.completedAt - a.completedAt).slice(0, 50);
+  }
+  saveJSON(KEYS.HISTORY, HISTORY);
+}
+function startNewTest() {
+  buildPool();
+  setTab("practice");
+}
+function startWrongOnlyTest() {
+  const wrongIds = Object.keys(WRONG).filter(id => QUESTION_BY_ID[id]);
+  if (wrongIds.length === 0) return;
+  const wrongQuestions = wrongIds.map(id => QUESTION_BY_ID[id]);
+  state.pool = shuffle(wrongQuestions).map(q => {
+    const sh = shuffleChoices(q);
+    return { ...q, shuffledChoices: sh.choices, shuffledAnswer: sh.answer };
+  });
+  state.responses = state.pool.map(() => null);
+  state.index = 0;
+  state.hintLevel = 0;
+  state.testSaved = false;
+  setTab("practice");
+}
+function toggleType(type) {
+  if (state.filterTypes.includes(type)) {
+    if (state.filterTypes.length > 1) state.filterTypes = state.filterTypes.filter(t => t !== type);
+  } else state.filterTypes.push(type);
+  buildPool();
+  render();
+}
+function toggleDiff(d) {
+  if (state.filterDiffs.includes(d)) {
+    if (state.filterDiffs.length > 1) state.filterDiffs = state.filterDiffs.filter(x => x !== d);
+  } else state.filterDiffs.push(d);
+  buildPool();
+  render();
+}
+function deleteTest(id) {
+  if (!confirm("Delete this test from history?")) return;
+  HISTORY = HISTORY.filter(t => t.id !== id);
+  saveJSON(KEYS.HISTORY, HISTORY);
+  render();
+}
+function clearHistory() {
+  if (!confirm("Delete ALL test history? This can't be undone.")) return;
+  HISTORY = [];
+  saveJSON(KEYS.HISTORY, HISTORY);
+  render();
+}
+function clearWrong() {
+  if (!confirm("Clear the wrong-answer log?")) return;
+  WRONG = {};
+  saveJSON(KEYS.WRONG, WRONG);
+  render();
+}
+
+function bindHandlers() {
+  document.querySelectorAll(".tab").forEach(t => { t.onclick = () => setTab(t.dataset.tab); });
+  document.querySelectorAll(".pill[data-type]").forEach(p => { p.onclick = () => toggleType(p.dataset.type); });
+  document.querySelectorAll(".pill[data-diff]").forEach(p => { p.onclick = () => toggleDiff(Number(p.dataset.diff)); });
+  document.querySelectorAll("[data-choose]").forEach(b => { b.onclick = () => answer(Number(b.dataset.choose)); });
+  document.querySelectorAll("[data-jump]").forEach(m => { m.onclick = () => jumpTo(Number(m.dataset.jump)); });
+  document.querySelectorAll("[data-action]").forEach(b => {
+    b.onclick = () => {
+      const a = b.dataset.action;
+      if (a === "back") backQuestion();
+      else if (a === "next") nextQuestion();
+      else if (a === "skip") skipQuestion();
+      else if (a === "hint") showHint();
+      else if (a === "restart") startNewTest();
+      else if (a === "goto-review") setTab("review");
+      else if (a === "goto-history") setTab("history");
+      else if (a === "goto-practice") setTab("practice");
+      else if (a === "clear-history") clearHistory();
+      else if (a === "clear-wrong") clearWrong();
+      else if (a === "practice-wrong") startWrongOnlyTest();
+    };
+  });
+  document.querySelectorAll("[data-view-test]").forEach(b => {
+    b.onclick = () => {
+      state.viewingTestId = b.dataset.viewTest;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
+  document.querySelectorAll("[data-delete-test]").forEach(b => {
+    b.onclick = () => deleteTest(b.dataset.deleteTest);
+  });
+}
+
+buildPool();
+render();
+</script>
+</body>
+</html>
